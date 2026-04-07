@@ -1,0 +1,440 @@
+/* style.css */
+/* Everything visual lives here.
+   We're going for a dark, high-tech look with glowing accents and smooth animations. */
+
+/* ── Reset & base ── */
+/* Remove default browser spacing and make everything use the same box model */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom properties (variables) — change these to retheme the whole app */
+:root {
+  --bg:         #0a0c10;   /* main background — very dark navy */
+  --surface:    #111520;   /* card/panel background */
+  --surface2:   #1a1f2e;   /* slightly lighter surface for hover states */
+  --border:     #1e2a3a;   /* default border color */
+  --accent:     #00d4ff;   /* cyan glow — the main "tech" color */
+  --accent2:    #7c3aed;   /* purple — secondary accent */
+  --text:       #e2e8f0;   /* primary text */
+  --muted:      #64748b;   /* secondary/hint text */
+  --success:    #10b981;   /* green for correct answers */
+  --glow:       0 0 20px rgba(0, 212, 255, 0.15); /* subtle glow effect */
+}
+
+/* Base page styles */
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── Layout ── */
+/* Centers the content and constrains max width */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+/* The monospace tag above the title — gives a "terminal" feel */
+.tag {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+header h1 {
+  font-size: clamp(24px, 5vw, 36px); /* scales with screen size */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  /* Creates a gradient text effect — cyan to purple */
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* ── Panel (card/box) ── */
+/* Reusable box style used for the input section and flashcard area */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--glow);
+  transition: border-color 0.3s;
+}
+
+.panel:hover {
+  border-color: rgba(0, 212, 255, 0.2);
+}
+
+.panel-label {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* ── Textarea (notes input) ── */
+textarea {
+  width: 100%;
+  height: 150px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  line-height: 1.6;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+textarea::placeholder {
+  color: var(--muted);
+}
+
+/* ── Controls row ── */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* The card count dropdown */
+select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+select:focus, select:hover {
+  border-color: var(--accent);
+}
+
+/* ── Buttons ── */
+.btn {
+  padding: 9px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  background: var(--surface2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Primary (glowing) button variant */
+.btn-primary {
+  background: rgba(0, 212, 255, 0.08);
+  border-color: var(--accent);
+  color: var(--accent);
+  margin-left: auto;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.1);
+}
+
+.btn-primary:hover {
+  background: rgba(0, 212, 255, 0.15);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.25);
+}
+
+/* Status message below the button */
+#status {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+  min-height: 18px;
+  font-family: 'Courier New', monospace;
+}
+
+/* ── Progress bar ── */
+/* Shows how far through the deck you are */
+.progress-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ── Deck header ── */
+.deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.deck-header h2 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.deck-stats {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  background: rgba(0, 212, 255, 0.07);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 20px;
+  padding: 3px 12px;
+}
+
+/* ── Flashcard ── */
+/* The main flip card */
+.flashcard-wrapper {
+  perspective: 1000px; /* enables 3D flip */
+  margin-bottom: 1rem;
+}
+
+.flashcard {
+  position: relative;
+  min-height: 200px;
+  cursor: pointer;
+  transform-style: preserve-3d; /* children exist in 3D space */
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 16px;
+}
+
+/* When flipped, rotate the whole card 180 degrees */
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Both faces share these styles */
+.card-face {
+  position: absolute;
+  inset: 0; /* shorthand for top/right/bottom/left: 0 */
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  backface-visibility: hidden; /* hide the face when it's pointing away */
+  border: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+
+/* Front face — question */
+.card-front {
+  background: var(--surface);
+  box-shadow: var(--glow);
+}
+
+/* Back face — answer — rotated 180° so it's hidden until flip */
+.card-back {
+  background: var(--surface2);
+  transform: rotateY(180deg);
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.1);
+}
+
+.card-label {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.card-back .card-label {
+  color: #a78bfa; /* purple for answer side */
+}
+
+.card-text {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.card-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Invisible spacer so the absolute-positioned faces have a parent height */
+.card-spacer {
+  min-height: 200px;
+  visibility: hidden;
+  padding: 2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Navigation ── */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 1rem;
+}
+
+.card-counter {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 50px;
+  text-align: center;
+}
+
+/* ── All cards list ── */
+.all-cards-toggle {
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: center;
+  display: block;
+  padding: 6px;
+  transition: color 0.2s;
+}
+
+.all-cards-toggle:hover {
+  color: var(--accent);
+}
+
+.all-cards-list {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Each mini card in the list */
+.mini-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color 0.2s;
+}
+
+.mini-card:hover {
+  border-color: rgba(0, 212, 255, 0.2);
+}
+
+.mini-card-num {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.mini-card-q {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.mini-card-a {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── Animations ── */
+/* Fade in when the deck section appears */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#deck-section {
+  animation: fadeIn 0.4s ease;
+}
+
+/* Blinking cursor on the status text */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.cursor::after {
+  content: '|';
+  animation: blink 1s infinite;
+  color: var(--accent);
+}
+
+/* ── Responsive ── */
+@media (max-width: 500px) {
+  .controls { flex-direction: column; align-items: flex-start; }
+  .btn-primary { margin-left: 0; width: 100%; }
+}

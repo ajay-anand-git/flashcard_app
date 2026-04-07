@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- Makes the page scale correctly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO — what Google shows in search results -->
+  <title>FlashAI — AI Flashcard Generator</title>
+  <meta name="description" content="Paste your notes and instantly generate a study deck with AI. Free flashcard generator powered by Claude." />
+
+  <!-- Link to our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ── Header ── -->
+    <header>
+      <div class="tag">// AI-powered study tool</div>
+      <h1>FlashAI</h1>
+      <p>Paste your notes. Get a study deck. Start learning.</p>
+    </header>
+
+    <!-- ── Input panel ── -->
+    <!-- This is where users paste their notes -->
+    <div class="panel">
+      <div class="panel-label">01 / input</div>
+
+      <textarea
+        id="notes-input"
+        placeholder="Paste your lecture notes, textbook section, or any text here..."
+      ></textarea>
+
+      <div class="controls">
+        <label for="count-select">Cards to generate:</label>
+
+        <!-- Dropdown to pick number of flashcards -->
+        <select id="count-select">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+        </select>
+
+        <!-- Generate button — triggers the AI call in app.js -->
+        <button class="btn btn-primary" id="generate-btn">
+          Generate flashcards
+        </button>
+      </div>
+
+      <!-- Status text — shows "Generating..." or error messages -->
+      <div id="status"></div>
+    </div>
+
+    <!-- ── Deck section ── -->
+    <!-- Hidden by default. Shown after cards are generated. -->
+    <div id="deck-section" style="display: none;">
+
+      <!-- Header row with card count badge -->
+      <div class="deck-header">
+        <h2>Your study deck</h2>
+        <span class="deck-stats" id="deck-stats">0 cards</span>
+      </div>
+
+      <!-- Progress bar — fills as you move through the deck -->
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <!-- The flashcard itself -->
+      <!-- Clicking it flips between question and answer -->
+      <div class="flashcard-wrapper">
+        <div class="flashcard" id="flashcard">
+
+          <!-- Front face: question -->
+          <div class="card-face card-front">
+            <div class="card-label">question</div>
+            <div class="card-text" id="card-front-text">Loading...</div>
+            <div class="card-hint">click to flip</div>
+          </div>
+
+          <!-- Back face: answer (rotated 180° in CSS, revealed on flip) -->
+          <div class="card-face card-back">
+            <div class="card-label">answer</div>
+            <div class="card-text" id="card-back-text"></div>
+          </div>
+
+          <!-- Invisible spacer to give the card its height -->
+          <div class="card-spacer" aria-hidden="true">placeholder</div>
+        </div>
+      </div>
+
+      <!-- Previous / counter / Next navigation -->
+      <div class="nav">
+        <button class="btn" id="prev-btn">Previous</button>
+        <span class="card-counter" id="card-counter">1 / 10</span>
+        <button class="btn" id="next-btn">Next</button>
+      </div>
+
+      <!-- Toggle to show/hide full card list below -->
+      <span class="all-cards-toggle" id="all-cards-toggle">
+        Show all cards
+      </span>
+
+      <!-- Full card list — shown when toggle is clicked -->
+      <div class="all-cards-list" id="all-cards-list"></div>
+
+    </div>
+  </div>
+
+  <!-- Link to our JavaScript — placed at end of body so HTML loads first -->
+  <script src="app.js"></script>
+</body>
+</html>
